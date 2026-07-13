@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Documentation{% endblock %}
+{% block content %}
+
+<section class="page-header">
+  <div class="container py-5">
+    <span class="badge-soft mb-3"><i class="bi bi-book me-1"></i> Panduan Penggunaan</span>
+    <h1 class="page-title">Dokumentasi</h1>
+    <p class="page-subtitle">Panduan format input untuk setiap modul AutomataLab.</p>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="row g-4">
+
+    <div class="col-lg-3">
+      <div class="doc-nav sticky-lg-top" style="top: 90px;">
+        <a href="#doc-fsa" class="doc-nav-link"><i class="bi bi-signpost-split me-2"></i>Finite State Automata</a>
+        <a href="#doc-regex" class="doc-nav-link"><i class="bi bi-code-slash me-2"></i>Regular Expression</a>
+        <a href="#doc-cfg" class="doc-nav-link"><i class="bi bi-layers-half me-2"></i>PDA &amp; CFG</a>
+        <a href="#doc-cnf" class="doc-nav-link"><i class="bi bi-diagram-2 me-2"></i>Hierarki Chomsky &amp; CNF</a>
+      </div>
+    </div>
+
+    <div class="col-lg-9">
+
+      <div id="doc-fsa" class="doc-section">
+        <h3><i class="bi bi-signpost-split me-2"></i>1. Finite State Automata</h3>
+        <p class="text-secondary">Masukkan komponen automata pada form yang tersedia:</p>
+        <ul>
+          <li><strong>States</strong>: daftar nama state dipisah koma. Contoh: <code>q0, q1, q2</code></li>
+          <li><strong>Alphabet</strong>: daftar simbol input dipisah koma. Contoh: <code>a, b</code></li>
+          <li><strong>Transitions</strong>: tambahkan baris <code>from, symbol, to</code>, misal <code>q0, a, q1</code></li>
+          <li><strong>Start State</strong>: pilih salah satu state sebagai state awal</li>
+          <li><strong>Final States</strong>: pilih satu atau lebih state sebagai state akhir</li>
+          <li><strong>Input String</strong>: string yang ingin diuji, contoh <code>aab</code></li>
+        </ul>
+        <p class="text-secondary">
+          Untuk NFA, Anda dapat menambahkan transisi epsilon dengan menuliskan simbol
+          <code>epsilon</code> atau <code>ε</code> pada kolom symbol, dan boleh memiliki lebih
+          dari satu tujuan untuk pasangan (state, simbol) yang sama.
+        </p>
+      </div>
+
+      <hr class="my-5">
+
+      <div id="doc-regex" class="doc-section">
+        <h3><i class="bi bi-code-slash me-2"></i>2. Regular Expression</h3>
+        <p class="text-secondary">Operator yang didukung:</p>
+        <table class="table doc-table">
+          <thead><tr><th>Operator</th><th>Keterangan</th><th>Contoh</th></tr></thead>
+          <tbody>
+            <tr><td><code>|</code></td><td>Union (atau)</td><td><code>a|b</code></td></tr>
+            <tr><td><code>*</code></td><td>Kleene Star (0 atau lebih)</td><td><code>a*</code></td></tr>
+            <tr><td><code>+</code></td><td>Plus (1 atau lebih)</td><td><code>a+</code></td></tr>
+            <tr><td><code>?</code></td><td>Opsional (0 atau 1)</td><td><code>a?</code></td></tr>
+            <tr><td><code>()</code></td><td>Pengelompokan</td><td><code>(ab)*</code></td></tr>
+          </tbody>
+        </table>
+        <p class="text-secondary">
+          Masukkan pattern regex beserta beberapa string uji (satu per baris) untuk memeriksa
+          kecocokan. Sistem akan menampilkan grammar reguler ekuivalen serta diagram NFA hasil
+          Thompson's Construction.
+        </p>
+      </div>
+
+      <hr class="my-5">
+
+      <div id="doc-cfg" class="doc-section">
+        <h3><i class="bi bi-layers-half me-2"></i>3. Pushdown Automata &amp; CFG</h3>
+        <p class="text-secondary">Format penulisan grammar (satu produksi per baris):</p>
+        <pre class="doc-code">S -> a S b | ε</pre>
+        <ul>
+          <li>Non-terminal ditulis dengan huruf besar, contoh <code>S</code>, <code>A</code>, <code>B</code></li>
+          <li>Terminal ditulis dengan huruf kecil/simbol, contoh <code>a</code>, <code>b</code></li>
+          <li>Pisahkan alternatif produksi dengan tanda <code>|</code></li>
+          <li>Epsilon dapat ditulis sebagai <code>eps</code>, <code>epsilon</code>, atau <code>ε</code></li>
+          <li>Produksi pertama pada teks otomatis dianggap sebagai simbol awal (start symbol)</li>
+        </ul>
+        <p class="text-secondary">
+          Sistem akan mencari leftmost derivation dan rightmost derivation menggunakan
+          pencarian backtracking, menampilkan parse tree, serta mensimulasikan operasi stack
+          PDA berdasarkan konstruksi standar CFG → PDA.
+        </p>
+        <div class="alert alert-warning small">
+          <i class="bi bi-exclamation-triangle me-1"></i>
+          Catatan: parser bersifat brute-force dengan batas kedalaman pencarian, sehingga
+          paling optimal digunakan untuk grammar sederhana seperti pada contoh perkuliahan.
+        </div>
+      </div>
+
+      <hr class="my-5">
+
+      <div id="doc-cnf" class="doc-section">
+        <h3><i class="bi bi-diagram-2 me-2"></i>4. Hierarki Chomsky &amp; CNF</h3>
+        <p class="text-secondary">Gunakan format grammar yang sama seperti modul CFG. Sistem akan menjalankan lima tahap:</p>
+        <ol>
+          <li>Menambahkan start symbol baru</li>
+          <li>Eliminasi epsilon production</li>
+          <li>Eliminasi unit production</li>
+          <li>Eliminasi useless symbol (non-generating &amp; unreachable)</li>
+          <li>Konversi ke bentuk baku CNF (A → BC atau A → a)</li>
+        </ol>
+        <p class="text-secondary">
+          Setiap tahap ditampilkan sebagai grammar terpisah agar proses transformasi dapat
+          diikuti secara bertahap, disertai identifikasi tipe grammar dalam Hierarki Chomsky.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

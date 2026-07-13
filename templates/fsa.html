@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Finite State Automata{% endblock %}
+{% block content %}
+
+<section class="page-header">
+  <div class="container py-5">
+    <span class="badge-soft mb-3"><i class="bi bi-signpost-split me-1"></i> Modul 1</span>
+    <h1 class="page-title">Finite State Automata</h1>
+    <p class="page-subtitle">Simulator DFA &amp; NFA lengkap dengan trace perpindahan state dan visualisasi diagram.</p>
+  </div>
+</section>
+
+<section class="container pb-5">
+  <div class="row g-4">
+
+    <!-- FORM INPUT -->
+    <div class="col-lg-5">
+      <div class="info-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="mb-0"><i class="bi bi-sliders me-2"></i>Definisi Automata</h5>
+          <div class="btn-group btn-group-sm" role="group">
+            <input type="radio" class="btn-check" name="automataType" id="typeDFA" checked>
+            <label class="btn btn-outline-light" for="typeDFA">DFA</label>
+            <input type="radio" class="btn-check" name="automataType" id="typeNFA">
+            <label class="btn btn-outline-light" for="typeNFA">NFA</label>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">States <small class="text-secondary">(pisahkan dengan koma)</small></label>
+          <input type="text" id="statesInput" class="form-control form-control-dark" value="q0, q1, q2">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Alphabet <small class="text-secondary">(pisahkan dengan koma)</small></label>
+          <input type="text" id="alphabetInput" class="form-control form-control-dark" value="a, b">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label d-flex justify-content-between align-items-center">
+            Transitions
+            <button type="button" class="btn btn-sm btn-outline-light" id="addTransitionBtn"><i class="bi bi-plus-lg"></i> Tambah</button>
+          </label>
+          <div id="transitionsList" class="transitions-list"></div>
+        </div>
+
+        <div class="row">
+          <div class="col-6 mb-3">
+            <label class="form-label">Start State</label>
+            <select id="startStateSelect" class="form-select form-control-dark"></select>
+          </div>
+          <div class="col-6 mb-3">
+            <label class="form-label">Final States</label>
+            <select id="finalStatesSelect" class="form-select form-control-dark" multiple size="1"></select>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Input String</label>
+          <input type="text" id="inputStringField" class="form-control form-control-dark" placeholder="contoh: aab">
+        </div>
+
+        <button id="simulateBtn" class="btn btn-gradient w-100"><i class="bi bi-play-fill me-1"></i>Jalankan Simulasi</button>
+        <div id="fsaError" class="alert alert-danger mt-3 d-none"></div>
+      </div>
+    </div>
+
+    <!-- HASIL -->
+    <div class="col-lg-7">
+      <div id="fsaResultPlaceholder" class="info-card text-center py-5">
+        <i class="bi bi-diagram-3 display-4 text-secondary mb-3"></i>
+        <p class="text-secondary mb-0">Masukkan definisi automata di sebelah kiri, lalu klik "Jalankan Simulasi" untuk melihat hasil di sini.</p>
+      </div>
+
+      <div id="fsaResultContent" class="d-none">
+        <div class="info-card mb-4">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h5 class="mb-0"><i class="bi bi-check-circle me-2"></i>Hasil Simulasi</h5>
+            <span id="resultBadge" class="status-badge"></span>
+          </div>
+        </div>
+
+        <div class="info-card mb-4">
+          <h5 class="mb-3"><i class="bi bi-diagram-3 me-2"></i>Diagram State</h5>
+          <div class="diagram-box">
+            <div id="mermaidContainer" class="mermaid"></div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h5 class="mb-3"><i class="bi bi-list-ol me-2"></i>Trace Perpindahan State</h5>
+          <div class="table-responsive">
+            <table class="table doc-table">
+              <thead><tr><th>Step</th><th>Simbol</th><th>State</th><th>Keterangan</th></tr></thead>
+              <tbody id="traceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/fsa.js') }}"></script>
+{% endblock %}

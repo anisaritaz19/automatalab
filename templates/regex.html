@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Regular Expression{% endblock %}
+{% block content %}
+
+<section class="page-header">
+  <div class="container py-5">
+    <span class="badge-soft mb-3"><i class="bi bi-code-slash me-1"></i> Modul 2</span>
+    <h1 class="page-title">Regular Expression</h1>
+    <p class="page-subtitle">Uji kecocokan string terhadap pattern, lihat grammar reguler ekuivalen, dan konversi ke NFA.</p>
+  </div>
+</section>
+
+<section class="container pb-5">
+  <div class="row g-4">
+
+    <div class="col-lg-5">
+      <div class="info-card">
+        <h5 class="mb-3"><i class="bi bi-pencil-square me-2"></i>Input Regex</h5>
+        <div class="mb-3">
+          <label class="form-label">Pattern</label>
+          <input type="text" id="patternInput" class="form-control form-control-dark" placeholder="contoh: (a|b)*abb">
+          <div class="form-text">Operator didukung: <code>|</code> <code>*</code> <code>+</code> <code>?</code> <code>()</code></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">String Uji <small class="text-secondary">(satu per baris)</small></label>
+          <textarea id="stringsInput" rows="6" class="form-control form-control-dark" placeholder="aabb&#10;abb&#10;aaab"></textarea>
+        </div>
+        <button id="testRegexBtn" class="btn btn-gradient w-100"><i class="bi bi-play-fill me-1"></i>Proses Regex</button>
+        <div id="regexError" class="alert alert-danger mt-3 d-none"></div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div id="regexPlaceholder" class="info-card text-center py-5">
+        <i class="bi bi-code-slash display-4 text-secondary mb-3"></i>
+        <p class="text-secondary mb-0">Masukkan pattern dan string uji, lalu klik "Proses Regex".</p>
+      </div>
+
+      <div id="regexResultContent" class="d-none">
+        <div class="info-card mb-4">
+          <h5 class="mb-3"><i class="bi bi-list-check me-2"></i>Hasil Pencocokan String</h5>
+          <div class="table-responsive">
+            <table class="table doc-table">
+              <thead><tr><th>String</th><th>Status</th></tr></thead>
+              <tbody id="matchTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="info-card mb-4">
+          <h5 class="mb-3"><i class="bi bi-diagram-3 me-2"></i>NFA (Thompson's Construction)</h5>
+          <div class="diagram-box">
+            <div id="mermaidContainer" class="mermaid"></div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h5 class="mb-3"><i class="bi bi-braces me-2"></i>Grammar Reguler Ekuivalen</h5>
+          <p class="text-secondary small">Start symbol: <code id="startSymbolLabel"></code></p>
+          <pre id="grammarOutput" class="doc-code"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/regex.js') }}"></script>
+{% endblock %}

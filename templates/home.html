@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="container py-5">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <span class="badge-soft mb-3"><i class="bi bi-mortarboard-fill me-1"></i> Capstone Project — Teori Bahasa &amp; Otomata</span>
+        <h1 class="hero-title">Pahami Teori Bahasa &amp; Otomata Secara <span class="text-gradient">Visual &amp; Interaktif</span></h1>
+        <p class="hero-subtitle">
+          AutomataLab adalah laboratorium virtual untuk mensimulasikan Finite State
+          Automata, Regular Expression, Pushdown Automata &amp; CFG, hingga konversi
+          Chomsky Normal Form — lengkap dengan visualisasi diagram dan trace langkah demi langkah.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="{{ url_for('fsa.fsa_page') }}" class="btn btn-gradient btn-lg px-4">Mulai Simulasi <i class="bi bi-play-fill"></i></a>
+          <a href="{{ url_for('main.documentation') }}" class="btn btn-outline-light btn-lg px-4">Baca Dokumentasi</a>
+        </div>
+        <div class="row mt-5 gy-3">
+          <div class="col-4"><h3 class="stat-number">4</h3><p class="stat-label">Modul Interaktif</p></div>
+          <div class="col-4"><h3 class="stat-number">100%</h3><p class="stat-label">Berbasis Web</p></div>
+          <div class="col-4"><h3 class="stat-number">Real-time</h3><p class="stat-label">Visualisasi</p></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-visual">
+          <div class="glow-blob"></div>
+          <div class="code-window">
+            <div class="code-window-header">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              <span class="ms-2 small text-secondary">dfa_simulator.py</span>
+            </div>
+            <pre class="code-window-body"><span class="tk-kw">def</span> <span class="tk-fn">simulate</span>(automata, input_string):
+    state = automata.start
+    <span class="tk-kw">for</span> symbol <span class="tk-kw">in</span> input_string:
+        state = automata.delta[state][symbol]
+    <span class="tk-kw">return</span> state <span class="tk-kw">in</span> automata.finals
+
+<span class="tk-comment"># q0 --a--> q1 --b--> q2*</span>
+<span class="tk-comment">status: <span class="tk-accept">DITERIMA ✅</span></span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="text-center mb-5">
+    <h2 class="section-title">Empat Modul Utama</h2>
+    <p class="section-subtitle">Setiap konsep dalam Teori Bahasa dan Otomata, siap disimulasikan.</p>
+  </div>
+  <div class="row g-4">
+
+    <div class="col-md-6 col-lg-3">
+      <a href="{{ url_for('fsa.fsa_page') }}" class="module-card">
+        <div class="module-icon bg-icon-1"><i class="bi bi-signpost-split"></i></div>
+        <h5>Finite State Automata</h5>
+        <p>Simulasikan DFA &amp; NFA, lihat trace perpindahan state, dan visualisasi diagram otomatis.</p>
+        <span class="module-link">Coba sekarang <i class="bi bi-arrow-right"></i></span>
+      </a>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <a href="{{ url_for('regex.regex_page') }}" class="module-card">
+        <div class="module-icon bg-icon-2"><i class="bi bi-code-slash"></i></div>
+        <h5>Regular Expression</h5>
+        <p>Uji kecocokan string terhadap regex, lihat grammar reguler ekuivalen, dan konversi ke NFA.</p>
+        <span class="module-link">Coba sekarang <i class="bi bi-arrow-right"></i></span>
+      </a>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <a href="{{ url_for('pda.pda_page') }}" class="module-card">
+        <div class="module-icon bg-icon-3"><i class="bi bi-layers-half"></i></div>
+        <h5>PDA &amp; CFG</h5>
+        <p>Parsing grammar CFG, tampilkan leftmost/rightmost derivation, parse tree, dan simulasi stack PDA.</p>
+        <span class="module-link">Coba sekarang <i class="bi bi-arrow-right"></i></span>
+      </a>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <a href="{{ url_for('cnf.cnf_page') }}" class="module-card">
+        <div class="module-icon bg-icon-4"><i class="bi bi-diagram-2"></i></div>
+        <h5>Hierarki Chomsky &amp; CNF</h5>
+        <p>Identifikasi tipe grammar dan konversi CFG ke Chomsky Normal Form langkah demi langkah.</p>
+        <span class="module-link">Coba sekarang <i class="bi bi-arrow-right"></i></span>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section class="container pb-5">
+  <div class="workflow-banner">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <h3 class="mb-2">Alur Kerja Sederhana</h3>
+        <p class="mb-0 text-secondary">Masukkan definisi automata atau grammar Anda → sistem memproses secara real-time → lihat hasil, trace, dan visualisasi diagram interaktif.</p>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <a href="{{ url_for('fsa.fsa_page') }}" class="btn btn-gradient btn-lg">Mulai Sekarang</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

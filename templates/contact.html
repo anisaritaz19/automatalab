@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+
+<section class="page-header">
+  <div class="container py-5">
+    <span class="badge-soft mb-3"><i class="bi bi-envelope me-1"></i> Hubungi Kami</span>
+    <h1 class="page-title">Contact</h1>
+    <p class="page-subtitle">Ada pertanyaan, masukan, atau menemukan bug? Kirimkan pesan Anda.</p>
+  </div>
+</section>
+
+<section class="container pb-5">
+  <div class="row g-5">
+    <div class="col-lg-5">
+      <div class="info-card h-100">
+        <h5 class="mb-4"><i class="bi bi-info-circle me-2"></i>Informasi Kontak</h5>
+        <div class="contact-item">
+          <i class="bi bi-envelope-fill"></i>
+          <div><strong>Email</strong><br><span class="text-secondary">automatalab.capstone@example.ac.id</span></div>
+        </div>
+        <div class="contact-item">
+          <i class="bi bi-mortarboard-fill"></i>
+          <div><strong>Mata Kuliah</strong><br><span class="text-secondary">Teori Bahasa dan Otomata</span></div>
+        </div>
+        <div class="contact-item">
+          <i class="bi bi-github"></i>
+          <div><strong>Repository</strong><br><span class="text-secondary">github.com/yourname/automatalab</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="info-card">
+        <h5 class="mb-4"><i class="bi bi-chat-dots me-2"></i>Kirim Pesan</h5>
+        <form method="POST" action="{{ url_for('main.contact') }}">
+          <div class="mb-3">
+            <label class="form-label">Nama</label>
+            <input type="text" name="name" class="form-control form-control-dark" placeholder="Nama Anda" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control form-control-dark" placeholder="email@contoh.com" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Pesan</label>
+            <textarea name="message" rows="5" class="form-control form-control-dark" placeholder="Tulis pesan, pertanyaan, atau masukan Anda..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-gradient px-4">Kirim Pesan <i class="bi bi-send-fill ms-1"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

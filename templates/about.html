@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+
+<section class="page-header">
+  <div class="container py-5">
+    <span class="badge-soft mb-3"><i class="bi bi-info-circle me-1"></i> Tentang Proyek</span>
+    <h1 class="page-title">Tentang AutomataLab</h1>
+    <p class="page-subtitle">Capstone Project untuk mata kuliah Teori Bahasa dan Otomata.</p>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="row g-5">
+    <div class="col-lg-7">
+      <h3 class="mb-3">Latar Belakang</h3>
+      <p class="text-secondary">
+        Teori Bahasa dan Otomata merupakan fondasi penting dalam ilmu komputer, mencakup
+        konsep Finite State Automata, Regular Expression, Context-Free Grammar, Pushdown
+        Automata, hingga Hierarki Chomsky. Konsep-konsep ini seringkali abstrak dan sulit
+        dipahami hanya melalui teori di atas kertas.
+      </p>
+      <p class="text-secondary">
+        <strong>AutomataLab</strong> dikembangkan sebagai Capstone Project untuk menjawab
+        tantangan tersebut — menghadirkan simulator interaktif berbasis web yang memungkinkan
+        mahasiswa memasukkan definisi automata atau grammar mereka sendiri, lalu langsung
+        melihat hasil eksekusi, trace langkah demi langkah, dan visualisasi diagram state
+        secara real-time.
+      </p>
+
+      <h3 class="mt-5 mb-3">Tujuan Pembelajaran</h3>
+      <ul class="check-list">
+        <li>Memahami cara kerja DFA dan NFA melalui simulasi langsung.</li>
+        <li>Menghubungkan Regular Expression dengan Regular Grammar dan NFA.</li>
+        <li>Memvisualisasikan proses parsing CFG dan simulasi stack pada PDA.</li>
+        <li>Memahami transformasi grammar menuju Chomsky Normal Form secara bertahap.</li>
+      </ul>
+
+      <h3 class="mt-5 mb-3">Teknologi yang Digunakan</h3>
+      <div class="d-flex flex-wrap gap-2">
+        <span class="tech-badge-lg"><i class="bi bi-filetype-py me-1"></i>Python &amp; Flask</span>
+        <span class="tech-badge-lg"><i class="bi bi-bootstrap-fill me-1"></i>Bootstrap 5</span>
+        <span class="tech-badge-lg"><i class="bi bi-diagram-3 me-1"></i>Mermaid.js</span>
+        <span class="tech-badge-lg"><i class="bi bi-filetype-js me-1"></i>JavaScript (Fetch API)</span>
+        <span class="tech-badge-lg"><i class="bi bi-filetype-html me-1"></i>HTML5 &amp; CSS3</span>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="info-card">
+        <h5 class="mb-3"><i class="bi bi-layers me-2"></i>Arsitektur Aplikasi</h5>
+        <p class="text-secondary small mb-3">Aplikasi dibangun dengan struktur Flask yang modular:</p>
+        <ul class="arch-list">
+          <li><code>app.py</code> — entry point aplikasi &amp; registrasi blueprint</li>
+          <li><code>routes/</code> — definisi endpoint per modul (FSA, Regex, PDA, CNF)</li>
+          <li><code>models/</code> — struktur data hasil pemrosesan</li>
+          <li><code>utils/</code> — logika inti algoritma teori bahasa &amp; otomata</li>
+          <li><code>templates/</code> — halaman HTML (Jinja2)</li>
+          <li><code>static/</code> — CSS, JavaScript, dan aset lainnya</li>
+        </ul>
+      </div>
+
+      <div class="info-card mt-4">
+        <h5 class="mb-3"><i class="bi bi-mortarboard me-2"></i>Konteks Akademik</h5>
+        <p class="text-secondary small mb-0">
+          Proyek ini dikerjakan sebagai bagian dari tugas akhir (Capstone Project) mata
+          kuliah Teori Bahasa dan Otomata, dengan fokus pada penerapan konsep teoritis ke
+          dalam bentuk aplikasi web yang fungsional dan mudah digunakan.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

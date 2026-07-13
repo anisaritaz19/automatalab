@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Pushdown Automata & CFG{% endblock %}
+{% block content %}
+
+<section class="page-header">
+  <div class="container py-5">
+    <span class="badge-soft mb-3"><i class="bi bi-layers-half me-1"></i> Modul 3</span>
+    <h1 class="page-title">Pushdown Automata &amp; CFG</h1>
+    <p class="page-subtitle">Parsing Context-Free Grammar dengan derivasi, parse tree, dan simulasi stack PDA.</p>
+  </div>
+</section>
+
+<section class="container pb-5">
+  <div class="row g-4">
+
+    <div class="col-lg-5">
+      <div class="info-card">
+        <h5 class="mb-3"><i class="bi bi-pencil-square me-2"></i>Input Grammar</h5>
+        <div class="mb-3">
+          <label class="form-label">Context-Free Grammar</label>
+          <textarea id="grammarInput" rows="6" class="form-control form-control-dark" placeholder="S -> a S b | ε"></textarea>
+          <div class="form-text">Satu produksi per baris. Format: <code>S -> a S b | ε</code></div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">String yang Diuji</label>
+          <input type="text" id="targetStringInput" class="form-control form-control-dark" placeholder="contoh: aabb">
+        </div>
+        <button id="parseBtn" class="btn btn-gradient w-100"><i class="bi bi-play-fill me-1"></i>Parsing Grammar</button>
+        <div id="pdaError" class="alert alert-danger mt-3 d-none"></div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div id="pdaPlaceholder" class="info-card text-center py-5">
+        <i class="bi bi-layers-half display-4 text-secondary mb-3"></i>
+        <p class="text-secondary mb-0">Masukkan grammar dan string uji, lalu klik "Parsing Grammar".</p>
+      </div>
+
+      <div id="pdaResultContent" class="d-none">
+        <div class="info-card mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <h5 class="mb-0"><i class="bi bi-check-circle me-2"></i>Status Parsing</h5>
+          <span id="pdaStatusBadge" class="status-badge"></span>
+        </div>
+
+        <div class="info-card mb-4">
+          <h5 class="mb-3"><i class="bi bi-tags me-2"></i>Tipe Grammar</h5>
+          <p id="grammarTypeText" class="mb-0 text-secondary"></p>
+        </div>
+
+        <ul class="nav nav-pills mb-3" id="pdaTabs">
+          <li class="nav-item"><button class="nav-link active" data-tab="leftmost">Leftmost Derivation</button></li>
+          <li class="nav-item"><button class="nav-link" data-tab="rightmost">Rightmost Derivation</button></li>
+          <li class="nav-item"><button class="nav-link" data-tab="tree">Parse Tree</button></li>
+          <li class="nav-item"><button class="nav-link" data-tab="stack">Stack PDA</button></li>
+        </ul>
+
+        <div class="info-card">
+          <div id="tab-leftmost" class="pda-tab-pane">
+            <pre id="leftmostOutput" class="doc-code"></pre>
+          </div>
+          <div id="tab-rightmost" class="pda-tab-pane d-none">
+            <pre id="rightmostOutput" class="doc-code"></pre>
+          </div>
+          <div id="tab-tree" class="pda-tab-pane d-none">
+            <div id="treeContainer" class="tree-container"></div>
+          </div>
+          <div id="tab-stack" class="pda-tab-pane d-none">
+            <div class="table-responsive">
+              <table class="table doc-table">
+                <thead><tr><th>Stack (top → bottom)</th><th>Sisa Input</th><th>Aksi</th></tr></thead>
+                <tbody id="stackTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/pda.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Hierarki Chomsky & CNF{% endblock %}
+{% block content %}
+
+<section class="page-header">
+  <div class="container py-5">
+    <span class="badge-soft mb-3"><i class="bi bi-diagram-2 me-1"></i> Modul 4</span>
+    <h1 class="page-title">Hierarki Chomsky &amp; CNF</h1>
+    <p class="page-subtitle">Identifikasi tipe grammar dan konversi CFG ke Chomsky Normal Form secara bertahap.</p>
+  </div>
+</section>
+
+<section class="container pb-5">
+  <div class="row g-4">
+
+    <div class="col-lg-5">
+      <div class="info-card">
+        <h5 class="mb-3"><i class="bi bi-pencil-square me-2"></i>Input Grammar</h5>
+        <div class="mb-3">
+          <label class="form-label">Context-Free Grammar</label>
+          <textarea id="cnfGrammarInput" rows="8" class="form-control form-control-dark" placeholder="S -> A B&#10;A -> a A | ε&#10;B -> b B | b"></textarea>
+          <div class="form-text">Satu produksi per baris. Format: <code>S -> A B</code></div>
+        </div>
+        <button id="convertBtn" class="btn btn-gradient w-100"><i class="bi bi-arrow-repeat me-1"></i>Konversi ke CNF</button>
+        <div id="cnfError" class="alert alert-danger mt-3 d-none"></div>
+      </div>
+
+      <div class="info-card mt-4">
+        <h5 class="mb-3"><i class="bi bi-diagram-2 me-2"></i>Visualisasi Hierarki Chomsky</h5>
+        <div class="chomsky-hierarchy">
+          <div class="chomsky-ring ring-0"><span>Tipe 0 — Unrestricted</span></div>
+          <div class="chomsky-ring ring-1"><span>Tipe 1 — Context-Sensitive</span></div>
+          <div class="chomsky-ring ring-2"><span>Tipe 2 — Context-Free</span></div>
+          <div class="chomsky-ring ring-3"><span>Tipe 3 — Regular</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7">
+      <div id="cnfPlaceholder" class="info-card text-center py-5">
+        <i class="bi bi-diagram-2 display-4 text-secondary mb-3"></i>
+        <p class="text-secondary mb-0">Masukkan grammar CFG, lalu klik "Konversi ke CNF".</p>
+      </div>
+
+      <div id="cnfResultContent" class="d-none">
+        <div class="info-card mb-4">
+          <h5 class="mb-2"><i class="bi bi-tags me-2"></i>Tipe Grammar Terdeteksi</h5>
+          <p id="cnfGrammarTypeText" class="mb-0 text-secondary"></p>
+        </div>
+
+        <div id="cnfStepsContainer"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/cnf.js') }}"></script>
+{% endblock %}
